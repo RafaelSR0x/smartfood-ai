@@ -17,7 +17,7 @@ public class RestaurantController {
     private RestaurantService service;
 
 
-    @GetMapping("{/id}")
+    @GetMapping("/{id}")
     public ResponseEntity<RestaurantResponseDTO> getRestaurantById(@PathVariable String id) {
         return ResponseEntity.ok(service.findById(id));
     }
