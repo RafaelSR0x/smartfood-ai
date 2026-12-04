@@ -1,6 +1,7 @@
 package com.smartfood.restaurant.service;
 
 import com.smartfood.restaurant.dto.request.RestaurantRequestDTO;
+import com.smartfood.restaurant.dto.request.RestaurantUpdateRequestDTO;
 import com.smartfood.restaurant.dto.response.RestaurantResponseDTO;
 import com.smartfood.restaurant.entity.Restaurant;
 import com.smartfood.restaurant.mapper.RestaurantMapper;
@@ -8,6 +9,7 @@ import com.smartfood.restaurant.repository.RestaurantRepository;
 import com.smartfood.user.entity.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -45,4 +47,19 @@ public class RestaurantService {
     public List<RestaurantResponseDTO> findAll() {
         return repository.findAll().stream().map(RestaurantMapper::toResponseDTO).toList();
     }
+
+    @Transactional
+    public RestaurantResponseDTO update(String id, RestaurantUpdateRequestDTO data) {
+        User user = (User) SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getPrincipal();
+
+        Restaurant restaurant = findRestaurantByIdAndUser(id, user);
+
+        RestaurantMapper.updateEntity(restaurant, data);
+
+        return RestaurantMapper.toResponseDTO(restaurant);
+    }
+
 }
