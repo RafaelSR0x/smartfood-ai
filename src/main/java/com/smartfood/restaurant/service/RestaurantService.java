@@ -62,4 +62,19 @@ public class RestaurantService {
         return RestaurantMapper.toResponseDTO(restaurant);
     }
 
+    @Transactional
+    public RestaurantResponseDTO toggleActive(String id) {
+        User user = (User) SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getPrincipal();
+
+        Restaurant restaurant = findRestaurantByIdAndUser(id, user);
+
+        restaurant.setActive(!restaurant.isActive());
+
+        return RestaurantMapper.toResponseDTO(restaurant);
+    }
+
+
 }
