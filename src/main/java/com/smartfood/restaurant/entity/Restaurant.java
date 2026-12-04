@@ -54,4 +54,24 @@ public class Restaurant {
     public void assignOwner(User owner) {
         this.owner = owner;
     }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public void setAddress(Address address) {
+        this.address = address;
+    }
+
+    public void setActive(boolean active) {
+        this.active = active;
+    }
 }

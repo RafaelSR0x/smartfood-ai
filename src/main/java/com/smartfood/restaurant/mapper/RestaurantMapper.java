@@ -1,6 +1,8 @@
 package com.smartfood.restaurant.mapper;
 
+import com.smartfood.restaurant.dto.request.AddressRequestDTO;
 import com.smartfood.restaurant.dto.request.RestaurantRequestDTO;
+import com.smartfood.restaurant.dto.request.RestaurantUpdateRequestDTO;
 import com.smartfood.restaurant.dto.response.AddressResponseDTO;
 import com.smartfood.restaurant.dto.response.RestaurantResponseDTO;
 import com.smartfood.restaurant.entity.Address;
@@ -35,5 +37,16 @@ public class RestaurantMapper {
                 restaurant.getCreatedAt(),
                 restaurant.getUpdatedAt()
         );
+    }
+
+    public static void updateEntity(
+            Restaurant restaurant,
+            RestaurantUpdateRequestDTO dto
+    ){
+        if (dto.name() != null) restaurant.setName(dto.name());
+        if (dto.description() != null) restaurant.setDescription(dto.description());
+        if (dto.phone() != null) restaurant.setPhone(dto.phone());
+
+        if (dto.address() != null) AddressMapper.updateEntity(restaurant.getAddress(), dto.address());
     }
 }
