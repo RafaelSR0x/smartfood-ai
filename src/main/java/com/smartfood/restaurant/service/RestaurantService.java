@@ -45,7 +45,7 @@ public class RestaurantService {
 
     @Transactional(readOnly = true)
     public List<RestaurantResponseDTO> findAll() {
-        return repository.findAll().stream().map(RestaurantMapper::toResponseDTO).toList();
+        return repository.findAllByActiveTrue().stream().map(RestaurantMapper::toResponseDTO).toList();
     }
 
     @Transactional
