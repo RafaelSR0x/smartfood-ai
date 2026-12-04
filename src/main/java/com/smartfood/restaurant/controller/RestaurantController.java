@@ -31,4 +31,9 @@ public class RestaurantController {
     public ResponseEntity<RestaurantResponseDTO> putUpdateRestaurant(@PathVariable String id,@RequestBody RestaurantUpdateRequestDTO data) {
         return ResponseEntity.ok(service.update(id, data));
     }
+
+    @PatchMapping("/{id}/toggle-active")
+    public ResponseEntity<RestaurantResponseDTO> toggleActive(@PathVariable String id) {
+        return ResponseEntity.ok(service.toggleActive(id));
+    }
 }
