@@ -57,6 +57,14 @@ public class Restaurant {
     private LocalDateTime updatedAt;
 
 
+    public Restaurant(String name, String description, String phone, Address address, boolean active) {
+        this.name = name;
+        this.description = description;
+        this.phone = phone;
+        this.address = address;
+        this.active = active;
+    }
+
     public void assignOwner(User owner) {
         this.owner = owner;
     }

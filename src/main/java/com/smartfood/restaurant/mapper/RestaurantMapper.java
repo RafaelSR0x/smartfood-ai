@@ -13,15 +13,11 @@ public class RestaurantMapper {
     public static Restaurant toEntity(RestaurantRequestDTO dto) {
         Address address = AddressMapper.toEntity(dto.address());
         return new Restaurant(
-                null,
                 dto.name(),
                 dto.description(),
                 dto.phone(),
                 address,
-                null,
-                true,
-                null,
-                null
+                true
         );
     }
 
