@@ -1,6 +1,7 @@
 package com.smartfood.dish.entity;
 
 import com.smartfood.dish.entity.enums.DishCategory;
+import com.smartfood.restaurant.entity.Restaurant;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -35,6 +36,10 @@ public class Dish {
 
     @Column(nullable = false)
     private Boolean available;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "restaurant_id", nullable = false)
+    private Restaurant restaurant;
 
 
 }
