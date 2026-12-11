@@ -3,6 +3,10 @@ package com.smartfood.dish.entity;
 import com.smartfood.dish.entity.enums.DishCategory;
 import com.smartfood.restaurant.entity.Restaurant;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -44,4 +48,31 @@ public class Dish {
     private Restaurant restaurant;
 
 
+    public Dish(String name, String description, BigDecimal price, String ingredients, DishCategory category) {
+        this.name = name;
+        this.description = description;
+        this.price = price;
+        this.ingredients = ingredients;
+        this.category = category;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public void setIngredients(String ingredients) {
+        this.ingredients = ingredients;
+    }
+
+    public void setCategory(DishCategory category) {
+        this.category = category;
+    }
 }
