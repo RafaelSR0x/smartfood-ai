@@ -1,4 +1,48 @@
 package com.smartfood.dish.service;
 
+import com.smartfood.dish.dto.request.DishRequestDTO;
+import com.smartfood.dish.dto.response.DishResponseDTO;
+import com.smartfood.dish.entity.Dish;
+import com.smartfood.dish.mapper.DishMapper;
+import com.smartfood.dish.repository.DishRepository;
+import com.smartfood.restaurant.entity.Restaurant;
+import com.smartfood.restaurant.repository.RestaurantRepository;
+import com.smartfood.user.entity.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+@Service
 public class DishService {
+
+    @Autowired
+    private DishRepository dishRepository;
+
+    @Autowired
+    private RestaurantRepository restaurantRepository;
+
+    @Transactional
+    public DishResponseDTO create(String restaurantId, DishRequestDTO data) {
+        User user = (User) SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getPrincipal();
+
+        Restaurant restaurant = restaurantRepository.findByIdAndOwnerId(restaurantId,user.getId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurante não encontrado"));
+
+        Dish dish = DishMapper.toEntity(data);
+
+        dish.assignRestaurant(restaurant);
+
+        dish.setAvailable(true);
+
+        Dish savedDish = dishRepository.save(dish);
+
+        return DishMapper.toResponseDTO(savedDish);
+
+    }
 }
