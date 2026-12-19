@@ -52,6 +52,10 @@ public class Dish {
         this.category = category;
     }
 
+    public void assignRestaurant(Restaurant restaurant) {
+        this.restaurant = restaurant;
+    }
+
     public void setName(String name) {
         this.name = name;
     }
@@ -70,5 +74,9 @@ public class Dish {
 
     public void setCategory(DishCategory category) {
         this.category = category;
+    }
+
+    public void setAvailable(Boolean available) {
+        this.available = available;
     }
 }
