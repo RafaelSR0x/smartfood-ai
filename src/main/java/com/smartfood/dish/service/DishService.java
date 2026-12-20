@@ -15,6 +15,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @Service
 public class DishService {
 
@@ -44,5 +46,13 @@ public class DishService {
 
         return DishMapper.toResponseDTO(savedDish);
 
+    }
+
+    @Transactional(readOnly = true)
+    public List<DishResponseDTO> findAllDishes(String restaurantId) {
+        restaurantRepository.findById(restaurantId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurante não encontrado"));
+
+        return dishRepository.findAllByRestaurantId(restaurantId).stream().map(DishMapper::toResponseDTO).toList();
     }
 }
