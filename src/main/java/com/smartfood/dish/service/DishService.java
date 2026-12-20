@@ -55,4 +55,15 @@ public class DishService {
 
         return dishRepository.findAllByRestaurantId(restaurantId).stream().map(DishMapper::toResponseDTO).toList();
     }
+
+    @Transactional(readOnly = true)
+    public DishResponseDTO findDishById(String restaurantId, String dishId) {
+        restaurantRepository.findById(restaurantId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurante não encontrado"));
+
+        Dish dish = dishRepository.findByIdAndRestaurantId(dishId, restaurantId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Prato não encontrado"));
+
+        return DishMapper.toResponseDTO(dish);
+    }
 }
