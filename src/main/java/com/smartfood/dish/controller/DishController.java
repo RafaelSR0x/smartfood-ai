@@ -31,4 +31,9 @@ public class DishController {
     public ResponseEntity<List<DishResponseDTO>> getAllDishes(@PathVariable String restaurantId) {
         return ResponseEntity.ok(service.findAllDishes(restaurantId));
     }
+
+    @GetMapping("/{restaurantId}/dishes/{dishId}")
+    public ResponseEntity<DishResponseDTO> getDishById(@PathVariable String restaurantId, @PathVariable String dishId){
+        return ResponseEntity.ok(service.findDishById(restaurantId, dishId));
+    }
 }
