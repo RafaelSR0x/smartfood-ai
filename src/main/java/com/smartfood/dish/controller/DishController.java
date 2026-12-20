@@ -12,14 +12,14 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/restaurants")
+@RequestMapping("/restaurants/{restaurantId}/dishes")
 public class DishController {
 
     @Autowired
     private DishService service;
 
 
-    @PostMapping("/{restaurantId}/dishes")
+    @PostMapping
     public ResponseEntity<DishResponseDTO> createDish(@PathVariable String restaurantId, @RequestBody @Valid DishRequestDTO data) {
 
         DishResponseDTO response = service.create(restaurantId, data);
@@ -27,12 +27,12 @@ public class DishController {
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @GetMapping("/{restaurantId}/dishes")
+    @GetMapping
     public ResponseEntity<List<DishResponseDTO>> getAllDishes(@PathVariable String restaurantId) {
         return ResponseEntity.ok(service.findAllDishes(restaurantId));
     }
 
-    @GetMapping("/{restaurantId}/dishes/{dishId}")
+    @GetMapping("/{dishId}")
     public ResponseEntity<DishResponseDTO> getDishById(@PathVariable String restaurantId, @PathVariable String dishId){
         return ResponseEntity.ok(service.findDishById(restaurantId, dishId));
     }
