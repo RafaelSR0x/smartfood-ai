@@ -79,4 +79,8 @@ public class Dish {
     public void setAvailable(Boolean available) {
         this.available = available;
     }
+
+    public void toggleAvailability() {
+        this.available = !this.available;
+    }
 }
