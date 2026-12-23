@@ -85,4 +85,22 @@ public class DishService {
 
         return DishMapper.toResponseDTO(dish);
     }
+
+    @Transactional
+    public DishResponseDTO toggleDishAvailability(String restaurantId,String dishId) {
+        User user = (User) SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getPrincipal();
+
+        restaurantRepository.findByIdAndOwnerId(restaurantId, user.getId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurante não encontrado"));
+
+        Dish dish = dishRepository.findByIdAndRestaurantId(dishId, restaurantId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Prato não encontrado"));
+
+        dish.toggleAvailability();
+
+        return DishMapper.toResponseDTO(dish);
+    }
 }
