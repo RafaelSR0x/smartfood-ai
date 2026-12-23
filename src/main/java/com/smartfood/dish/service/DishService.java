@@ -1,6 +1,7 @@
 package com.smartfood.dish.service;
 
 import com.smartfood.dish.dto.request.DishRequestDTO;
+import com.smartfood.dish.dto.request.DishUpdateRequestDTO;
 import com.smartfood.dish.dto.response.DishResponseDTO;
 import com.smartfood.dish.entity.Dish;
 import com.smartfood.dish.mapper.DishMapper;
@@ -63,6 +64,24 @@ public class DishService {
 
         Dish dish = dishRepository.findByIdAndRestaurantId(dishId, restaurantId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Prato não encontrado"));
+
+        return DishMapper.toResponseDTO(dish);
+    }
+
+    @Transactional
+    public DishResponseDTO updateDish(String restaurantId,String dishId, DishUpdateRequestDTO data){
+        User user = (User) SecurityContextHolder
+                .getContext()
+                .getAuthentication()
+                .getPrincipal();
+
+        restaurantRepository.findByIdAndOwnerId(restaurantId, user.getId())
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurante não encontrado"));
+
+        Dish dish = dishRepository.findByIdAndRestaurantId(dishId, restaurantId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Prato não encontrado"));
+
+        DishMapper.updateEntity(dish, data);
 
         return DishMapper.toResponseDTO(dish);
     }
