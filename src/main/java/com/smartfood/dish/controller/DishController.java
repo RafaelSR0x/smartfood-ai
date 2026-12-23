@@ -5,6 +5,7 @@ import com.smartfood.dish.dto.request.DishUpdateRequestDTO;
 import com.smartfood.dish.dto.response.DishResponseDTO;
 import com.smartfood.dish.service.DishService;
 import jakarta.validation.Valid;
+import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -48,5 +49,13 @@ public class DishController {
                 @PathVariable String dishId,
                 @RequestBody @Valid DishUpdateRequestDTO data) {
             return ResponseEntity.ok(service.updateDish(restaurantId, dishId, data));
+        }
+
+        @PatchMapping("/{dishId}/toggle-availability")
+        public ResponseEntity<DishResponseDTO> toggleDishAvailability(
+                @PathVariable String restaurantId,
+                @PathVariable String dishId
+        ) {
+        return ResponseEntity.ok(service.toggleDishAvailability(restaurantId, dishId));
         }
 }
