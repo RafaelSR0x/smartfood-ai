@@ -58,4 +58,9 @@ public class DishController {
         ) {
         return ResponseEntity.ok(service.toggleDishAvailability(restaurantId, dishId));
         }
+
+        @GetMapping("/available")
+        public ResponseEntity<List<DishResponseDTO>> getAvailableDishes(@PathVariable String restaurantId) {
+        return ResponseEntity.ok(service.findAvailableDishes(restaurantId));
+        }
 }
