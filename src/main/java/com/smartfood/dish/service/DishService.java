@@ -103,4 +103,12 @@ public class DishService {
 
         return DishMapper.toResponseDTO(dish);
     }
+
+    @Transactional(readOnly = true)
+    public List<DishResponseDTO> findAvailableDishes(String restaurantId) {
+        restaurantRepository.findById(restaurantId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Restaurante não encontrado"));
+
+        return dishRepository.findAllByRestaurantIdAndAvailableTrue(restaurantId).stream().map(DishMapper::toResponseDTO).toList();
+    }
 }
