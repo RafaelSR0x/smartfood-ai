@@ -1,5 +1,6 @@
 package com.smartfood.restaurant.entity;
 
+import com.smartfood.dish.entity.Dish;
 import com.smartfood.user.entity.User;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -9,6 +10,8 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "restaurants")
@@ -41,6 +44,9 @@ public class Restaurant {
     @JoinColumn(name = "owner_id", nullable = false, unique = true)
     private User owner;
 
+    @OneToMany(mappedBy = "restaurant")
+    private List<Dish> dishes = new ArrayList<>();
+
     @Column(nullable = false)
     private boolean active = true;
 
@@ -50,6 +56,14 @@ public class Restaurant {
     @UpdateTimestamp
     private LocalDateTime updatedAt;
 
+
+    public Restaurant(String name, String description, String phone, Address address, boolean active) {
+        this.name = name;
+        this.description = description;
+        this.phone = phone;
+        this.address = address;
+        this.active = active;
+    }
 
     public void assignOwner(User owner) {
         this.owner = owner;

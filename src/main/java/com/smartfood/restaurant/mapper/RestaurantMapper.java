@@ -1,6 +1,5 @@
 package com.smartfood.restaurant.mapper;
 
-import com.smartfood.restaurant.dto.request.AddressRequestDTO;
 import com.smartfood.restaurant.dto.request.RestaurantRequestDTO;
 import com.smartfood.restaurant.dto.request.RestaurantUpdateRequestDTO;
 import com.smartfood.restaurant.dto.response.AddressResponseDTO;
@@ -13,15 +12,11 @@ public class RestaurantMapper {
     public static Restaurant toEntity(RestaurantRequestDTO dto) {
         Address address = AddressMapper.toEntity(dto.address());
         return new Restaurant(
-                null,
                 dto.name(),
                 dto.description(),
                 dto.phone(),
                 address,
-                null,
-                true,
-                null,
-                null
+                true
         );
     }
 
