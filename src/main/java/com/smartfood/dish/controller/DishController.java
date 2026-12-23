@@ -1,6 +1,7 @@
 package com.smartfood.dish.controller;
 
 import com.smartfood.dish.dto.request.DishRequestDTO;
+import com.smartfood.dish.dto.request.DishUpdateRequestDTO;
 import com.smartfood.dish.dto.response.DishResponseDTO;
 import com.smartfood.dish.service.DishService;
 import jakarta.validation.Valid;
@@ -20,7 +21,9 @@ public class DishController {
 
 
     @PostMapping
-    public ResponseEntity<DishResponseDTO> createDish(@PathVariable String restaurantId, @RequestBody @Valid DishRequestDTO data) {
+    public ResponseEntity<DishResponseDTO> createDish(
+            @PathVariable String restaurantId,
+            @RequestBody @Valid DishRequestDTO data) {
 
         DishResponseDTO response = service.create(restaurantId, data);
 
@@ -33,7 +36,17 @@ public class DishController {
     }
 
     @GetMapping("/{dishId}")
-    public ResponseEntity<DishResponseDTO> getDishById(@PathVariable String restaurantId, @PathVariable String dishId){
+    public ResponseEntity<DishResponseDTO> getDishById(
+            @PathVariable String restaurantId,
+            @PathVariable String dishId){
         return ResponseEntity.ok(service.findDishById(restaurantId, dishId));
     }
+
+        @PatchMapping("/{dishId}")
+        public ResponseEntity<DishResponseDTO> updateDish(
+                @PathVariable String restaurantId,
+                @PathVariable String dishId,
+                @RequestBody @Valid DishUpdateRequestDTO data) {
+            return ResponseEntity.ok(service.updateDish(restaurantId, dishId, data));
+        }
 }
